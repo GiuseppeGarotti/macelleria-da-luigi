@@ -3,45 +3,109 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Macelleria da Luigi</title>
-<meta name="theme-color" content="#0a0c0f">
+<title>Macelleria da Luigi – Scafati</title>
+<meta name="description" content="Macelleria da Luigi, Via Poggiomarino 132, Scafati (SA). Salumi di produzione propria.">
+<meta name="theme-color" content="#07080a">
 <meta property="og:title" content="Macelleria da Luigi">
 <meta property="og:image" content="sfondo-lungo.jpg">
 <style>
   * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
-  html, body { margin: 0; background: #07080a; }
-  body { display: flex; justify-content: center; font-family: "Helvetica Neue", Arial, sans-serif; }
-  .page { position: relative; width: 100%; max-width: 480px; min-height: 100vh; background: #07080a; overflow: hidden; }
-  .page::before { content: ""; position: absolute; inset: 0;
-          background: url(sfondo-lungo.jpg) center top / 100% auto no-repeat; }
-  .links { z-index: 1; position: absolute; left: 9%; right: 9%; top: calc(min(100vw, 480px) * .62); display: flex; flex-direction: column; gap: 3.2vw; }
-  @media (min-width: 480px) { .links { z-index: 1; gap: 15px; } }
-  a.b { display: flex; align-items: center; justify-content: center; gap: 12px; padding: 17px 10px;
-        border-radius: 16px; text-decoration: none; font-weight: 700; letter-spacing: .06em;
-        text-transform: uppercase; font-size: 15px; color: #f5c542;
-        background: linear-gradient(180deg, #17191d, #0a0b0d); border: 2px solid #e8b52e;
-        box-shadow: 0 0 0 1px rgba(0,0,0,.6), 0 6px 18px rgba(0,0,0,.55), inset 0 1px 0 rgba(255,220,120,.18);
-        transition: transform .12s, background .12s; }
+  :root { --gold: #e8b52e; --gold2: #f7cf55; --ink: #07080a; }
+  html, body { margin: 0; background: var(--ink); }
+  body { display: flex; justify-content: center; font-family: "Helvetica Neue", Arial, sans-serif; color: #f2e8d2; }
+  .page { position: relative; width: 100%; max-width: 480px; min-height: 100vh; overflow: hidden;
+          background: var(--ink); padding-bottom: 36px; }
+  .page::before { content: ""; position: absolute; left: 0; right: 0; top: 0; aspect-ratio: 1086/2350; background: url(sfondo-lungo.jpg) center top / 100% 100% no-repeat;
+          -webkit-mask-image: linear-gradient(#000 70%, transparent); mask-image: linear-gradient(#000 70%, transparent); }
+  .inner { position: relative; padding: calc(min(100vw, 480px) * .385) 7% 0; }
+  .eyebrow { text-align: center; font-size: 11px; letter-spacing: .32em; text-transform: uppercase; color: var(--gold); margin: 0 0 6px; }
+  h1 { margin: 0 0 22px; text-align: center; font-family: Georgia, "Times New Roman", serif; font-weight: 400;
+       font-size: 27px; line-height: 1.15; color: #fff; }
+  h1 em { display: block; font-style: italic; font-weight: 700; color: var(--gold2); font-size: 34px; }
+  .orn { display: flex; align-items: center; gap: 12px; margin: 0 auto 22px; width: 70%; color: var(--gold); }
+  .orn::before, .orn::after { content: ""; flex: 1; height: 1px; background: linear-gradient(90deg, transparent, var(--gold)); }
+  .orn::after { transform: scaleX(-1); }
+  .orn i { width: 7px; height: 7px; background: var(--gold); transform: rotate(45deg); }
+
+  a.b { display: flex; align-items: center; justify-content: center; gap: 11px; padding: 16px 10px; border-radius: 16px;
+        text-decoration: none; font-weight: 700; letter-spacing: .07em; text-transform: uppercase; font-size: 14px; color: var(--gold2);
+        background: linear-gradient(180deg, #181a1e, #0a0b0d); border: 1.5px solid var(--gold);
+        box-shadow: 0 6px 18px rgba(0,0,0,.55), inset 0 1px 0 rgba(255,220,120,.18); transition: transform .12s, background .12s; }
   a.b:active { transform: scale(.97); background: #26282d; }
-  a.b svg { width: 22px; height: 22px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
-  a.b svg.f { fill: currentColor; stroke: none; }
-  a.main { background: linear-gradient(180deg, #f7cf55, #d9a21c); color: #15100a; border-color: #ffe08a; }
-  a.main svg { stroke: #15100a; }
-  .foot { position: absolute; bottom: 4%; left: 0; right: 0; text-align: center; font-size: 12px; letter-spacing: .15em; color: #e8b52e; opacity: .85; text-transform: uppercase; }
+  a.b svg { width: 21px; height: 21px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; flex: none; }
+  a.main { background: linear-gradient(180deg, var(--gold2), #d9a21c); color: #15100a; border-color: #ffe08a; font-size: 15px; padding: 18px 10px; }
+  .stack { display: flex; flex-direction: column; gap: 12px; }
+  .row { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-top: 12px; }
+
+  .card { margin-top: 26px; border-radius: 20px; padding: 22px 20px; text-align: center;
+          background: linear-gradient(180deg, rgba(24,22,18,.88), rgba(10,10,12,.92));
+          border: 1px solid rgba(232,181,46,.45); box-shadow: 0 10px 30px rgba(0,0,0,.5), inset 0 1px 0 rgba(255,220,120,.12); }
+  .card h2 { margin: 0 0 4px; font-family: Georgia, serif; font-weight: 400; font-size: 21px; color: #fff; }
+  .card h2 em { color: var(--gold2); font-weight: 700; }
+  .card small { display: block; letter-spacing: .24em; text-transform: uppercase; font-size: 10.5px; color: var(--gold); margin-bottom: 10px; }
+  .card p { margin: 0 0 16px; font-size: 15px; line-height: 1.5; color: #e6dcc6; }
+  .pin { width: 34px; height: 34px; margin: 0 auto 8px; color: var(--gold2); }
+  .pin svg { width: 100%; height: 100%; fill: none; stroke: currentColor; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
+
+  .photo { margin: 0 0 16px; padding: 7px; border-radius: 16px; background: linear-gradient(135deg, var(--gold2), #8a6414 55%, var(--gold)); }
+  .photo img { display: block; width: 100%; height: auto; border-radius: 10px; }
+  .stars { color: var(--gold2); letter-spacing: .25em; font-size: 20px; margin-bottom: 8px; }
+
+  footer { margin-top: 30px; text-align: center; font-size: 11px; letter-spacing: .2em; text-transform: uppercase; color: rgba(232,181,46,.6); }
+  footer a { color: inherit; text-decoration: none; }
+  .rise { opacity: 0; transform: translateY(14px); animation: rise .7s ease forwards; }
+  @keyframes rise { to { opacity: 1; transform: none; } }
+  .d1 { animation-delay: .05s } .d2 { animation-delay: .18s } .d3 { animation-delay: .3s } .d4 { animation-delay: .42s } .d5 { animation-delay: .54s }
+  @media (prefers-reduced-motion: reduce) { .rise { animation: none; opacity: 1; transform: none; } }
 </style>
 </head>
 <body>
 <main class="page">
-  <nav class="links">
-    <a class="b main" href="https://maps.app.goo.gl/RcFsqGbFjTExeTa9A?g_st=iw" target="_blank" rel="noopener">
-      <svg viewBox="0 0 24 24"><path d="M12 3l2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1-4.4-4.3 6.1-.9z"/></svg>Lascia una recensione</a>
-    <a class="b" href="https://wa.me/393382978010" target="_blank" rel="noopener">
-      <svg viewBox="0 0 24 24"><path d="M3.5 20.5l1.3-4.2A8.5 8.5 0 1 1 8 19.3z"/><path d="M9 8.5c.2 3 3 5.8 6 6l1.2-1.4-2-1-1 .7c-.8-.4-1.6-1.2-2-2l.7-1-1-2z"/></svg>WhatsApp</a>
-    <a class="b" href="https://www.instagram.com/macelleriadaluigi2010" target="_blank" rel="noopener">
-      <svg viewBox="0 0 24 24"><rect x="3.5" y="3.5" width="17" height="17" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17" cy="7" r=".6" fill="currentColor"/></svg>Instagram</a>
-    <a class="b" href="https://www.tiktok.com/@macelleria.da.luigi" target="_blank" rel="noopener">
-      <svg viewBox="0 0 24 24"><path d="M14 3v11.5a3.5 3.5 0 1 1-3.5-3.5"/><path d="M14 3c.4 2.6 2 4.2 5 4.5"/></svg>TikTok</a>
-  </nav>
+  <div class="inner">
+    <div class="rise d1">
+      <p class="eyebrow">Scafati · Salerno</p>
+      <h1>Scopri il nostro<em>mondo</em></h1>
+      <div class="orn"><i></i></div>
+    </div>
+
+    <nav class="stack rise d2">
+      <a class="b main" href="https://maps.app.goo.gl/RcFsqGbFjTExeTa9A?g_st=iw" target="_blank" rel="noopener">
+        <svg viewBox="0 0 24 24" style="stroke:#15100a"><path d="M12 3l2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1-4.4-4.3 6.1-.9z"/></svg>Lascia una recensione</a>
+      <a class="b" href="https://wa.me/393382978010" target="_blank" rel="noopener">
+        <svg viewBox="0 0 24 24"><path d="M3.5 20.5l1.3-4.2A8.5 8.5 0 1 1 8 19.3z"/><path d="M9 8.5c.2 3 3 5.8 6 6l1.2-1.4-2-1-1 .7c-.8-.4-1.6-1.2-2-2l.7-1-1-2z"/></svg>Scrivici su WhatsApp</a>
+    </nav>
+    <div class="row rise d2">
+      <a class="b" href="https://www.instagram.com/macelleriadaluigi2010" target="_blank" rel="noopener">
+        <svg viewBox="0 0 24 24"><rect x="3.5" y="3.5" width="17" height="17" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17" cy="7" r=".6" fill="currentColor"/></svg>Instagram</a>
+      <a class="b" href="https://www.tiktok.com/@macelleria.da.luigi" target="_blank" rel="noopener">
+        <svg viewBox="0 0 24 24"><path d="M14 3v11.5a3.5 3.5 0 1 1-3.5-3.5"/><path d="M14 3c.4 2.6 2 4.2 5 4.5"/></svg>TikTok</a>
+    </div>
+
+    <section class="card rise d3">
+      <small>Il nostro marchio</small>
+      <div class="photo"><img src="divisa.jpg" alt="Il ricamo Macelleria da Luigi sulla divisa" loading="lazy"></div>
+      <h2>Macelleria <em>da Luigi</em></h2>
+      <p style="margin:6px 0 0">Carne e salumi di produzione propria.</p>
+    </section>
+
+    <section class="card rise d4">
+      <div class="pin"><svg viewBox="0 0 24 24"><path d="M12 21s7-6.2 7-11.5A7 7 0 0 0 5 9.5C5 14.800 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.6"/></svg></div>
+      <small>Dove siamo</small>
+      <h2>Via Poggiomarino, 132</h2>
+      <p style="margin-top:4px">84018 Scafati (SA)</p>
+      <a class="b" href="https://www.google.com/maps/dir/?api=1&destination=Macelleria+da+Luigi+Via+Poggiomarino+132+Scafati" target="_blank" rel="noopener">
+        <svg viewBox="0 0 24 24"><path d="M3 11l18-8-8 18-2-8z"/></svg>Portami in macelleria</a>
+    </section>
+
+    <section class="card rise d5">
+      <div class="stars">★★★★★</div>
+      <h2>Ti sei trovato <em>bene?</em></h2>
+      <p style="margin-top:6px">Una recensione su Google ci aiuta a farci conoscere. Bastano 30 secondi.</p>
+      <a class="b main" href="https://maps.app.goo.gl/RcFsqGbFjTExeTa9A?g_st=iw" target="_blank" rel="noopener">Scrivi la tua recensione</a>
+    </section>
+
+    <footer>Macelleria da Luigi · Scafati</footer>
+  </div>
 </main>
 </body>
 </html>
