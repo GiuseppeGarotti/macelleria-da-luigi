@@ -6,15 +6,14 @@
 <title>Macelleria da Luigi</title>
 <meta name="theme-color" content="#0a0c0f">
 <meta property="og:title" content="Macelleria da Luigi">
-<meta property="og:image" content="sfondo.jpg">
+<meta property="og:image" content="sfondo-lungo.jpg">
 <style>
   * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
   html, body { margin: 0; background: #07080a; }
   body { display: flex; justify-content: center; font-family: "Helvetica Neue", Arial, sans-serif; }
   .page { position: relative; width: 100%; max-width: 480px; min-height: 100vh; background: #07080a; overflow: hidden; }
-  .page::before { content: ""; position: absolute; left: 0; right: 0; top: 0; aspect-ratio: 3/4;
-          background: url(sfondo.jpg) center top / 100% 100% no-repeat;
-          -webkit-mask-image: linear-gradient(#000 80%, transparent); mask-image: linear-gradient(#000 80%, transparent); }
+  .page::before { content: ""; position: absolute; inset: 0;
+          background: url(sfondo-lungo.jpg) center top / 100% auto no-repeat; }
   .links { z-index: 1; position: absolute; left: 9%; right: 9%; top: calc(min(100vw, 480px) * .62); display: flex; flex-direction: column; gap: 3.2vw; }
   @media (min-width: 480px) { .links { z-index: 1; gap: 15px; } }
   a.b { display: flex; align-items: center; justify-content: center; gap: 12px; padding: 17px 10px;
