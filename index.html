@@ -2,28 +2,47 @@
 <html lang="it">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Macelleria da Luigi</title>
-<meta name="theme-color" content="#4a0d12">
+<meta name="theme-color" content="#0a0c0f">
+<meta property="og:title" content="Macelleria da Luigi">
+<meta property="og:image" content="sfondo.jpg">
 <style>
   * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
-  /* sfondo provvisorio: sostituire con l'immagine del cliente */
-  body { margin: 0; min-height: 100vh; display: flex; justify-content: center; align-items: center;
-         background: #4a0d12; color: #fff; font-family: system-ui, sans-serif; }
-  main { width: 100%; max-width: 440px; padding: 32px 24px; text-align: center; }
-  h1 { font-family: Georgia, serif; font-size: 2rem; margin: 0 0 8px; }
-  p { margin: 0 0 32px; opacity: .8; }
-  a { display: block; margin: 14px 0; padding: 18px; border-radius: 14px; background: #fff;
-      color: #4a0d12; font-weight: 700; text-decoration: none; }
-  a:active { opacity: .7; }
+  html, body { margin: 0; background: #07080a; }
+  body { display: flex; justify-content: center; font-family: "Helvetica Neue", Arial, sans-serif; }
+  .page { position: relative; width: 100%; max-width: 480px; min-height: 100vh; background: #07080a; overflow: hidden; }
+  .page::before { content: ""; position: absolute; left: 0; right: 0; top: 0; aspect-ratio: 3/4;
+          background: url(sfondo.jpg) center top / 100% 100% no-repeat;
+          -webkit-mask-image: linear-gradient(#000 80%, transparent); mask-image: linear-gradient(#000 80%, transparent); }
+  .links { z-index: 1; position: absolute; left: 9%; right: 9%; top: calc(min(100vw, 480px) * .62); display: flex; flex-direction: column; gap: 3.2vw; }
+  @media (min-width: 480px) { .links { z-index: 1; gap: 15px; } }
+  a.b { display: flex; align-items: center; justify-content: center; gap: 12px; padding: 17px 10px;
+        border-radius: 16px; text-decoration: none; font-weight: 700; letter-spacing: .06em;
+        text-transform: uppercase; font-size: 15px; color: #f5c542;
+        background: linear-gradient(180deg, #17191d, #0a0b0d); border: 2px solid #e8b52e;
+        box-shadow: 0 0 0 1px rgba(0,0,0,.6), 0 6px 18px rgba(0,0,0,.55), inset 0 1px 0 rgba(255,220,120,.18);
+        transition: transform .12s, background .12s; }
+  a.b:active { transform: scale(.97); background: #26282d; }
+  a.b svg { width: 22px; height: 22px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+  a.b svg.f { fill: currentColor; stroke: none; }
+  a.main { background: linear-gradient(180deg, #f7cf55, #d9a21c); color: #15100a; border-color: #ffe08a; }
+  a.main svg { stroke: #15100a; }
+  .foot { position: absolute; bottom: 4%; left: 0; right: 0; text-align: center; font-size: 12px; letter-spacing: .15em; color: #e8b52e; opacity: .85; text-transform: uppercase; }
 </style>
 </head>
 <body>
-<main>
-  <h1>Macelleria da Luigi</h1>
-  <p>Seguici sui social</p>
-  <a href="https://www.instagram.com/macelleriadaluigi2010" target="_blank" rel="noopener">Instagram</a>
-  <a href="https://www.tiktok.com/@macelleria.da.luigi" target="_blank" rel="noopener">TikTok</a>
+<main class="page">
+  <nav class="links">
+    <a class="b main" href="https://maps.app.goo.gl/RcFsqGbFjTExeTa9A?g_st=iw" target="_blank" rel="noopener">
+      <svg viewBox="0 0 24 24"><path d="M12 3l2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1-4.4-4.3 6.1-.9z"/></svg>Lascia una recensione</a>
+    <a class="b" href="https://wa.me/393382978010" target="_blank" rel="noopener">
+      <svg viewBox="0 0 24 24"><path d="M3.5 20.5l1.3-4.2A8.5 8.5 0 1 1 8 19.3z"/><path d="M9 8.5c.2 3 3 5.8 6 6l1.2-1.4-2-1-1 .7c-.8-.4-1.6-1.2-2-2l.7-1-1-2z"/></svg>WhatsApp</a>
+    <a class="b" href="https://www.instagram.com/macelleriadaluigi2010" target="_blank" rel="noopener">
+      <svg viewBox="0 0 24 24"><rect x="3.5" y="3.5" width="17" height="17" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17" cy="7" r=".6" fill="currentColor"/></svg>Instagram</a>
+    <a class="b" href="https://www.tiktok.com/@macelleria.da.luigi" target="_blank" rel="noopener">
+      <svg viewBox="0 0 24 24"><path d="M14 3v11.5a3.5 3.5 0 1 1-3.5-3.5"/><path d="M14 3c.4 2.6 2 4.2 5 4.5"/></svg>TikTok</a>
+  </nav>
 </main>
 </body>
 </html>
